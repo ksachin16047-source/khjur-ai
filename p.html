@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KHJUR AI - Character Replacement</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #080b16;
+    color: white;
+    text-align: center;
+}
+
+header {
+    padding: 25px;
+    font-size: 30px;
+    font-weight: bold;
+    color: #8b7cff;
+}
+
+.container {
+    max-width: 600px;
+    margin: 50px auto;
+    padding: 25px;
+    background: #151a2c;
+    border-radius: 18px;
+}
+
+h1 {
+    font-size: 32px;
+}
+
+p {
+    color: #b8bfd3;
+}
+
+input {
+    margin: 20px;
+    max-width: 90%;
+}
+
+button {
+    background: #725cff;
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 10px;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+footer {
+    margin-top: 60px;
+    color: #888;
+}
+</style>
+</head>
+
+<body>
+
+<header>KHJUR AI</header>
+
+<div class="container">
+
+<h1>Transform Any Character</h1>
+
+<p>AI Video Character Replacement Platform</p>
+
+<h3>Upload Your Video</h3>
+
+<input type="file" accept="video/*" id="video">
+
+<h3>Upload Character Images (Maximum 5)</h3>
+
+<input type="file" accept="image/*" multiple id="images">
+
+<br>
+
+<button onclick="checkFiles()">Continue</button>
+
+<p id="message"></p>
+
+</div>
+
+<footer>
+KHJUR AI © 2026
+</footer>
+
+<script>
+function checkFiles() {
+    const video = document.getElementById("video").files[0];
+    const images = document.getElementById("images").files;
+
+    const message = document.getElementById("message");
+
+    if (!video) {
+        message.textContent = "Please upload a video.";
+        return;
+    }
+
+    if (video.size > 100 * 1024 * 1024) {
+        message.textContent = "Video must be under 100 MB.";
+        return;
+    }
+
+    if (images.length > 5) {
+        message.textContent = "Maximum 5 character images allowed.";
+        return;
+    }
+
+    message.textContent = "Files selected successfully! AI processing is not connected yet.";
+}
+</script>
+
+</body>
+</html>
