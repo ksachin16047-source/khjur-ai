@@ -946,6 +946,18 @@
 
       actionStatus.className = "status-msg status-ok";
       actionStatus.textContent = `Studio configuration ready: "${validVideoFile.name}" with ${activeChars.length} character(s) assigned. Real AI backend pipeline will connect in Phase 3 & 4.`;
+        const apiBase = window.KHJUR_API_BASE || "";
+        if (apiBase) {
+          const fd = new FormData();
+          fd.append("video", validVideoFile);
+          fd.append("duration_sec", String(validVideoFile.duration || 5));
+          fd.append("selected_characters", String(activeChars.length));
+          activeChars.forEach((c) => { if (c.imageFile) fd.append("reference_images", c.imageFile); });
+          fetch(`${apiBase}/api/v1/jobs`, { method: "POST", body: fd })
+            .then((r) => r.json())
+            .then((d) => { if (d.job && d.job.job_id) actionStatus.textContent += ` | Job: ${d.job.job_id}`; })
+            .catch(() => {});
+        }
     });
 
     renderCharacterGrid();
