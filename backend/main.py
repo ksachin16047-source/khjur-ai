@@ -1,3 +1,4 @@
+from backend.ai_engine import MAX_DURATION_SEC, MAX_CHARACTERS, KhjurAIEngine
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 import uuid
