@@ -1,119 +1,954 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KHJUR AI - Character Replacement</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KHJUR AI — ONE VIDEO. ANY CHARACTER.</title>
+  <style>
+    :root {
+      --bg-primary: #060913;
+      --bg-secondary: #0c1224;
+      --card-bg: rgba(16, 23, 45, 0.78);
+      --border-color: rgba(129, 140, 248, 0.22);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --purple: #8b5cf6;
+      --blue: #3b82f6;
+      --cyan: #22d3ee;
+      --success: #10b981;
+      --danger: #ef4444;
+    }
 
-<style>
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #080b16;
-    color: white;
-    text-align: center;
-}
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-header {
-    padding: 25px;
-    font-size: 30px;
-    font-weight: bold;
-    color: #8b7cff;
-}
+    html {
+      scroll-behavior: smooth;
+    }
 
-.container {
-    max-width: 600px;
-    margin: 50px auto;
-    padding: 25px;
-    background: #151a2c;
-    border-radius: 18px;
-}
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg-primary);
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(139, 92, 246, 0.22), transparent 38%),
+        radial-gradient(circle at 82% 18%, rgba(59, 130, 246, 0.2), transparent 40%),
+        radial-gradient(circle at 50% 85%, rgba(34, 211, 238, 0.08), transparent 45%);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
 
-h1 {
-    font-size: 32px;
-}
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(14px);
+      background: rgba(6, 9, 19, 0.78);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+    }
 
-p {
-    color: #b8bfd3;
-}
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
 
-input {
-    margin: 20px;
-    max-width: 90%;
-}
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
 
-button {
-    background: #725cff;
-    color: white;
-    border: none;
-    padding: 14px 30px;
-    border-radius: 10px;
-    font-size: 17px;
-    cursor: pointer;
-}
+    .logo-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--purple), var(--blue));
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+      box-shadow: 0 0 24px rgba(139, 92, 246, 0.45);
+      transition: transform 0.25s ease;
+    }
 
-footer {
-    margin-top: 60px;
-    color: #888;
-}
-</style>
+    .logo:hover .logo-mark {
+      transform: scale(1.06) rotate(-2deg);
+    }
+
+    .logo-text {
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: 0.06em;
+    }
+
+    .logo-text span {
+      background: linear-gradient(90deg, var(--purple), var(--cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: var(--text-main);
+    }
+
+    .nav-cta {
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--purple), var(--blue));
+      color: #fff !important;
+      font-weight: 600 !important;
+      box-shadow: 0 6px 20px rgba(59, 130, 246, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 26px rgba(139, 92, 246, 0.45);
+    }
+
+    /* Hero Section */
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 76px 24px 52px;
+      text-align: center;
+      animation: fadeUp 0.7s ease both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.14);
+      border: 1px solid rgba(139, 92, 246, 0.35);
+      color: #c4b5fd;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 10px var(--cyan);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.3); }
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 6vw, 4.1rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      margin-bottom: 18px;
+      background: linear-gradient(120deg, #ffffff 15%, #a78bfa 50%, #38bdf8 90%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      max-width: 720px;
+      margin: 0 auto 32px;
+      color: var(--text-muted);
+      font-size: clamp(1rem, 2.2vw, 1.2rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 44px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--purple), var(--blue));
+      box-shadow: 0 10px 28px rgba(99, 102, 241, 0.38);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(139, 92, 246, 0.52);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 24px;
+      border-radius: 12px;
+      border: 1px solid var(--border-color);
+      background: rgba(15, 23, 42, 0.7);
+      color: var(--text-main);
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(139, 92, 246, 0.6);
+      background: rgba(30, 41, 59, 0.85);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 18px;
+      backdrop-filter: blur(10px);
+    }
+
+    .stat-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #c4b5fd, #60a5fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .stat-label {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Main Sections */
+    section.container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 48px 24px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .section-title {
+      font-size: clamp(1.6rem, 3.5vw, 2.35rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      max-width: 660px;
+      margin: 0 auto;
+    }
+
+    /* Studio / Upload Workspace */
+    .workspace {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(14px);
+    }
+
+    .dropzone {
+      border: 2px dashed rgba(139, 92, 246, 0.45);
+      border-radius: 18px;
+      padding: 36px 20px;
+      text-align: center;
+      background: rgba(11, 17, 34, 0.65);
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+
+    .dropzone.dragover {
+      border-color: var(--cyan);
+      background: rgba(34, 211, 238, 0.08);
+      transform: scale(1.01);
+    }
+
+    .dropzone-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 14px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.25), rgba(59, 130, 246, 0.25));
+      border: 1px solid rgba(139, 92, 246, 0.4);
+      display: grid;
+      place-items: center;
+      font-size: 1.5rem;
+    }
+
+    .dropzone h3 {
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+
+    .dropzone p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+    }
+
+    .file-input-hidden {
+      display: none;
+    }
+
+    .status-msg {
+      margin-top: 14px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      min-height: 22px;
+    }
+
+    .status-ok { color: var(--success); }
+    .status-err { color: var(--danger); }
+
+    .preview-box {
+      display: none;
+      margin-top: 22px;
+      background: rgba(8, 12, 26, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .preview-box.active {
+      display: block;
+    }
+
+    video#videoPreview {
+      width: 100%;
+      max-height: 380px;
+      border-radius: 12px;
+      background: #000;
+      display: block;
+    }
+
+    .video-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* 5 Character Slots */
+    .characters-block {
+      margin-top: 32px;
+    }
+
+    .characters-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .characters-header h3 {
+      font-size: 1.15rem;
+    }
+
+    .characters-header span {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+    }
+
+    .char-card {
+      background: rgba(11, 17, 34, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .char-card.selected {
+      border-color: var(--purple);
+      box-shadow: 0 0 0 1px rgba(139, 92, 246, 0.45);
+    }
+
+    .char-top {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+    }
+
+    .char-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      color: var(--text-main);
+      font-weight: 600;
+    }
+
+    .char-thumb {
+      width: 92px;
+      height: 92px;
+      border-radius: 14px;
+      border: 1px dashed rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.9);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      margin-bottom: 12px;
+      color: var(--text-muted);
+      font-size: 0.78rem;
+    }
+
+    .char-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .char-thumb img.visible {
+      display: block;
+    }
+
+    .char-upload-btn {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      background: rgba(139, 92, 246, 0.14);
+      color: #e2e8f0;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+
+    .char-upload-btn:hover {
+      background: rgba(139, 92, 246, 0.28);
+    }
+
+    .generate-bar {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .generate-note {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .feature-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 18px;
+      padding: 24px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(139, 92, 246, 0.5);
+    }
+
+    .feature-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+      font-size: 1.2rem;
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.22), rgba(59, 130, 246, 0.22));
+      border: 1px solid rgba(139, 92, 246, 0.35);
+    }
+
+    .feature-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+    }
+
+    .feature-card p {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(148, 163, 184, 0.12);
+      background: rgba(5, 8, 17, 0.9);
+      margin-top: 40px;
+      padding: 32px 24px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        gap: 12px;
+      }
+
+      nav a:not(.nav-cta) {
+        display: none;
+      }
+
+      .workspace {
+        padding: 18px;
+      }
+
+      .hero {
+        padding-top: 52px;
+      }
+    }
+  </style>
 </head>
-
 <body>
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <div class="logo-mark">K</div>
+        <div class="logo-text">KHJUR <span>AI</span></div>
+      </a>
+      <nav>
+        <a href="#features">Capabilities</a>
+        <a href="#studio">Upload Studio</a>
+        <a href="#studio" class="nav-cta">Start Creating</a>
+      </nav>
+    </div>
+  </header>
 
-<header>KHJUR AI</header>
+  <main>
+    <section class="hero">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        AI Video Character Replacement Platform
+      </div>
+      <h1>ONE VIDEO. ANY CHARACTER.</h1>
+      <p class="hero-sub">
+        Upload a video up to 15 seconds, select up to 5 people in the scene, assign a unique reference character to each person, and export in HD while preserving natural motion and expressions.
+      </p>
+      <div class="hero-actions">
+        <a href="#studio" class="btn-primary">Upload Video &amp; Characters</a>
+        <a href="#features" class="btn-secondary">Explore Features</a>
+      </div>
 
-<div class="container">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-value">Up to 15s</div>
+          <div class="stat-label">Clip Duration Support</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">Up to 5 People</div>
+          <div class="stat-label">Multi-Character Replacement</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">100% Motion</div>
+          <div class="stat-label">Body &amp; Expression Preservation</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value">HD Export</div>
+          <div class="stat-label">Consistent Character Identity</div>
+        </div>
+      </div>
+    </section>
 
-<h1>Transform Any Character</h1>
+    <section id="studio" class="container">
+      <div class="section-header">
+        <h2 class="section-title">Character Replacement Studio</h2>
+        <p class="section-desc">
+          Preview your video (max 15 seconds) and assign up to 5 distinct character reference images.
+        </p>
+      </div>
 
-<p>AI Video Character Replacement Platform</p>
+      <div class="workspace">
+        <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload Video">
+          <div class="dropzone-icon">🎬</div>
+          <h3>Drag &amp; drop your video here, or click to browse</h3>
+          <p>Supported formats: MP4, WebM, MOV • Max length: 15 seconds • Max size: 100 MB</p>
+          <button type="button" id="browseVideoBtn" class="btn-primary">Select Video</button>
+          <input type="file" id="videoInput" class="file-input-hidden" accept="video/mp4,video/webm,video/quicktime" />
+        </div>
 
-<h3>Upload Your Video</h3>
+        <div id="videoStatus" class="status-msg"></div>
 
-<input type="file" accept="video/*" id="video">
+        <div id="previewBox" class="preview-box">
+          <video id="videoPreview" controls playsinline></video>
+          <div class="video-meta">
+            <span id="fileNameLabel">File: —</span>
+            <span id="fileSizeLabel">Size: —</span>
+            <span id="durationLabel">Duration: —</span>
+          </div>
+        </div>
 
-<h3>Upload Character Images (Maximum 5)</h3>
+        <div class="characters-block">
+          <div class="characters-header">
+            <h3>Select &amp; Assign Up to 5 Characters</h3>
+            <span id="selectedCountLabel">0 / 5 selected</span>
+          </div>
+          <div id="charGrid" class="char-grid"></div>
+        </div>
 
-<input type="file" accept="image/*" multiple id="images">
+        <div class="generate-bar">
+          <div id="generateNote" class="generate-note">
+            Upload a valid video (≤ 15s) and select at least 1 character with a reference image.
+          </div>
+          <button type="button" id="generateBtn" class="btn-primary">Generate HD Video</button>
+        </div>
+        <div id="actionStatus" class="status-msg"></div>
+      </div>
+    </section>
 
-<br>
+    <section id="features" class="container">
+      <div class="section-header">
+        <h2 class="section-title">Built for Consistency &amp; Control</h2>
+        <p class="section-desc">
+          Engineered so every person in your clip keeps natural timing, movement, and expression from start to finish.
+        </p>
+      </div>
 
-<button onclick="checkFiles()">Continue</button>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🎭</div>
+          <h3>Individual Character Slots</h3>
+          <p>Replace up to 5 separate people in the same video, each with its own dedicated reference image.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🕺</div>
+          <h3>Original Body Movement</h3>
+          <p>Keeps the original posture, gestures, walk cycle, and timing of every subject intact.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">😊</div>
+          <h3>Natural Expressions</h3>
+          <p>Preserves authentic facial expressions and micro-movements without stiff or frozen frames.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">✨</div>
+          <h3>Full-Video Continuity</h3>
+          <p>Maintains a steady character appearance across every frame from the first second to the last.</p>
+        </div>
+      </div>
+    </section>
+  </main>
 
-<p id="message"></p>
+  <footer>
+    <div class="footer-inner">
+      <div><strong>KHJUR AI</strong> — ONE VIDEO. ANY CHARACTER.</div>
+      <div>© <span id="year"></span> KHJUR AI. All rights reserved.</div>
+    </div>
+  </footer>
 
-</div>
+  <script>
+    const MAX_DURATION_SEC = 15;
+    const MAX_FILE_SIZE_MB = 100;
+    const MAX_CHARACTERS = 5;
 
-<footer>
-KHJUR AI © 2026
-</footer>
+    const dropzone = document.getElementById("dropzone");
+    const browseVideoBtn = document.getElementById("browseVideoBtn");
+    const videoInput = document.getElementById("videoInput");
+    const videoStatus = document.getElementById("videoStatus");
+    const previewBox = document.getElementById("previewBox");
+    const videoPreview = document.getElementById("videoPreview");
+    const fileNameLabel = document.getElementById("fileNameLabel");
+    const fileSizeLabel = document.getElementById("fileSizeLabel");
+    const durationLabel = document.getElementById("durationLabel");
+    const charGrid = document.getElementById("charGrid");
+    const selectedCountLabel = document.getElementById("selectedCountLabel");
+    const generateBtn = document.getElementById("generateBtn");
+    const actionStatus = document.getElementById("actionStatus");
+    document.getElementById("year").textContent = new Date().getFullYear();
 
-<script>
-function checkFiles() {
-    const video = document.getElementById("video").files[0];
-    const images = document.getElementById("images").files;
+    let validVideoFile = null;
+    const characters = Array.from({ length: MAX_CHARACTERS }, (_, idx) => ({
+      id: idx + 1,
+      selected: false,
+      imageFile: null,
+      imageUrl: null
+    }));
 
-    const message = document.getElementById("message");
+    function renderCharacterGrid() {
+      charGrid.innerHTML = "";
+      characters.forEach((char) => {
+        const card = document.createElement("div");
+        card.className = `char-card ${char.selected ? "selected" : ""}`;
 
-    if (!video) {
-        message.textContent = "Please upload a video.";
-        return;
+        card.innerHTML = `
+          <div class="char-top">
+            <label class="char-toggle">
+              <input type="checkbox" ${char.selected ? "checked" : ""} data-toggle="${char.id}" />
+              Person ${char.id}
+            </label>
+            <span style="color: var(--text-muted); font-size: 0.78rem;">${char.imageFile ? "Ready" : "No Ref"}</span>
+          </div>
+          <div class="char-thumb">
+            <span style="${char.imageUrl ? "display:none;" : ""}">Ref Image</span>
+            <img src="${char.imageUrl || ""}" alt="Character ${char.id} reference" class="${char.imageUrl ? "visible" : ""}" />
+          </div>
+          <button type="button" class="char-upload-btn" data-upload-btn="${char.id}">
+            ${char.imageFile ? "Change Reference" : "Upload Reference"}
+          </button>
+          <input type="file" accept="image/png,image/jpeg,image/webp" class="file-input-hidden" data-file-input="${char.id}" />
+        `;
+
+        charGrid.appendChild(card);
+      });
+
+      updateSelectedCount();
     }
 
-    if (video.size > 100 * 1024 * 1024) {
-        message.textContent = "Video must be under 100 MB.";
-        return;
+    function updateSelectedCount() {
+      const count = characters.filter((c) => c.selected).length;
+      selectedCountLabel.textContent = `${count} / ${MAX_CHARACTERS} selected`;
     }
 
-    if (images.length > 5) {
-        message.textContent = "Maximum 5 character images allowed.";
+    charGrid.addEventListener("change", (e) => {
+      const toggleId = e.target.getAttribute("data-toggle");
+      if (toggleId) {
+        const char = characters.find((c) => c.id === Number(toggleId));
+        if (char) {
+          char.selected = e.target.checked;
+          renderCharacterGrid();
+        }
         return;
+      }
+
+      const fileInputId = e.target.getAttribute("data-file-input");
+      if (fileInputId && e.target.files && e.target.files[0]) {
+        const file = e.target.files[0];
+        const char = characters.find((c) => c.id === Number(fileInputId));
+        if (char) {
+          if (char.imageUrl) URL.revokeObjectURL(char.imageUrl);
+          char.imageFile = file;
+          char.imageUrl = URL.createObjectURL(file);
+          char.selected = true;
+          renderCharacterGrid();
+        }
+      }
+    });
+
+    charGrid.addEventListener("click", (e) => {
+      const btnId = e.target.getAttribute("data-upload-btn");
+      if (btnId) {
+        const input = charGrid.querySelector(`input[data-file-input="${btnId}"]`);
+        if (input) input.click();
+      }
+    });
+
+    function setVideoError(msg) {
+      validVideoFile = null;
+      previewBox.classList.remove("active");
+      videoPreview.removeAttribute("src");
+      videoStatus.className = "status-msg status-err";
+      videoStatus.textContent = msg;
     }
 
-    message.textContent = "Files selected successfully! AI processing is not connected yet.";
-}
-</script>
+    function handleVideoFile(file) {
+      if (!file) return;
+      actionStatus.textContent = "";
 
+      const sizeMB = file.size / (1024 * 1024);
+      if (sizeMB > MAX_FILE_SIZE_MB) {
+        setVideoError(`File is ${sizeMB.toFixed(1)} MB. Maximum allowed size is ${MAX_FILE_SIZE_MB} MB.`);
+        return;
+      }
+
+      const tempUrl = URL.createObjectURL(file);
+      const probeVideo = document.createElement("video");
+      probeVideo.preload = "metadata";
+
+      probeVideo.onloadedmetadata = () => {
+        const duration = probeVideo.duration;
+        if (!isFinite(duration) || duration <= 0) {
+          URL.revokeObjectURL(tempUrl);
+          setVideoError("Could not read video duration. Please try another file.");
+          return;
+        }
+
+        if (duration > MAX_DURATION_SEC) {
+          URL.revokeObjectURL(tempUrl);
+          setVideoError(`Video duration is ${duration.toFixed(1)}s. Maximum allowed duration is ${MAX_DURATION_SEC} seconds.`);
+          return;
+        }
+
+        validVideoFile = file;
+        videoPreview.src = tempUrl;
+        previewBox.classList.add("active");
+        fileNameLabel.textContent = `File: ${file.name}`;
+        fileSizeLabel.textContent = `Size: ${sizeMB.toFixed(2)} MB`;
+        durationLabel.textContent = `Duration: ${duration.toFixed(1)}s / ${MAX_DURATION_SEC}s`;
+        videoStatus.className = "status-msg status-ok";
+        videoStatus.textContent = `Valid video loaded (${duration.toFixed(1)}s). Ready for character assignment.`;
+      };
+
+      probeVideo.onerror = () => {
+        URL.revokeObjectURL(tempUrl);
+        setVideoError("Unsupported or corrupted video file.");
+      };
+
+      probeVideo.src = tempUrl;
+    }
+
+    browseVideoBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      videoInput.click();
+    });
+
+    dropzone.addEventListener("click", () => videoInput.click());
+    dropzone.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        videoInput.click();
+      }
+    });
+
+    videoInput.addEventListener("change", (e) => {
+      if (e.target.files && e.target.files[0]) {
+        handleVideoFile(e.target.files[0]);
+      }
+    });
+
+    ["dragenter", "dragover"].forEach((evt) => {
+      dropzone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropzone.classList.add("dragover");
+      });
+    });
+
+    ["dragleave", "drop"].forEach((evt) => {
+      dropzone.addEventListener(evt, (e) => {
+        e.preventDefault();
+        dropzone.classList.remove("dragover");
+      });
+    });
+
+    dropzone.addEventListener("drop", (e) => {
+      const droppedFile = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (droppedFile) handleVideoFile(droppedFile);
+    });
+
+    generateBtn.addEventListener("click", () => {
+      const activeChars = characters.filter((c) => c.selected);
+      if (!validVideoFile) {
+        actionStatus.className = "status-msg status-err";
+        actionStatus.textContent = "Please upload a valid video (15 seconds or shorter) first.";
+        return;
+      }
+      if (activeChars.length === 0) {
+        actionStatus.className = "status-msg status-err";
+        actionStatus.textContent = "Please select at least 1 character (up to 5).";
+        return;
+      }
+      const missingRef = activeChars.find((c) => !c.imageFile);
+      if (missingRef) {
+        actionStatus.className = "status-msg status-err";
+        actionStatus.textContent = `Please upload a reference image for Person ${missingRef.id}.`;
+        return;
+      }
+
+      actionStatus.className = "status-msg status-ok";
+      actionStatus.textContent = `Studio configuration ready: "${validVideoFile.name}" with ${activeChars.length} character(s) assigned. Real AI backend pipeline will connect in Phase 3 & 4.`;
+    });
+
+    renderCharacterGrid();
+  </script>
 </body>
 </html>
